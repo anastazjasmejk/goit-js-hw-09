@@ -1,3 +1,6 @@
+import { default as SimpleLightboxModule } from 'simplelightbox';
+import 'simplelightbox/dist/simple-lightbox.min.css';
+
 const images = [
   {
     preview:
@@ -74,7 +77,6 @@ const markup = images
           <img
             class="gallery-image"
             src="${image.preview}"
-            data-source="${image.original}"
             alt="${image.description}"
           />
         </a>
@@ -85,21 +87,8 @@ const markup = images
 
 gallery.insertAdjacentHTML('beforeend', markup);
 
-gallery.addEventListener('click', event => {
-  if (!event.target.classList.contains('gallery-image')) {
-    return;
-  }
-  event.preventDefault();
-  const original = event.target.getAttribute('data-source');
-  const alt = event.target.getAttribute('alt');
-  const modal = basicLightbox.create(`<img src="${original}" alt="${alt}" />`);
-
-  const onEscape = event => {
-    if (event.key === 'Escape') {
-      modal.close();
-      document.removeEventListener('keydown', onEscape);
-    }
-  };
-  modal.show();
-  document.addEventListener('keydown', onEscape);
+const lightbox = new SimpleLightboxModule.default('.gallery-link', {
+  captionsData: 'alt',
+  captionPosition: 'bottom',
+  captionDelay: 250,
 });
