@@ -1,5 +1,9 @@
-import { default as SimpleLightboxModule } from 'simplelightbox';
-import 'simplelightbox/dist/simple-lightbox.min.css';
+// import { default as SimpleLightboxModule } from 'simplelightbox';
+// import 'simplelightbox/dist/simple-lightbox.min.css';\
+
+
+import GLightbox from 'glightbox';
+import 'glightbox/dist/css/glightbox.min.css';
 
 const images = [
   {
@@ -73,7 +77,11 @@ const markup = images
   .map(image => {
     return `
       <li class="gallery-item">
-        <a class="gallery-link" href="${image.original}">
+        <a
+          class="gallery-link"
+          href="${image.original}"
+          data-description="${image.description}"
+        >
           <img
             class="gallery-image"
             src="${image.preview}"
@@ -87,8 +95,32 @@ const markup = images
 
 gallery.insertAdjacentHTML('beforeend', markup);
 
-const lightbox = new SimpleLightboxModule.default('.gallery-link', {
-  captionsData: 'alt',
-  captionPosition: 'bottom',
-  captionDelay: 250,
+GLightbox({
+  selector: '.gallery-link',
+  loop: true,
 });
+// const gallery = document.querySelector('.gallery');
+
+// const markup = images
+//   .map(image => {
+//     return `
+//       <li class="gallery-item">
+//         <a class="gallery-link" href="${image.original}">
+//           <img
+//             class="gallery-image"
+//             src="${image.preview}"
+//             alt="${image.description}"
+//           />
+//         </a>
+//       </li>
+//     `;
+//   })
+//   .join('');
+
+// gallery.insertAdjacentHTML('beforeend', markup);
+
+// const lightbox = new SimpleLightboxModule.default('.gallery-link', {
+//   captionsData: 'alt',
+//   captionPosition: 'bottom',
+//   captionDelay: 250,
+// });
